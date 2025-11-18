@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Chloé</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffeb80, #ffd54f, #ffcc33);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #5a3e00;
+            text-align: center;
+        }
+        h1 {
+            margin-top: 40px;
+        }
+        .block {
+            background: #fff5cc;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 400px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        .block:hover {
+            transform: scale(1.03);
+        }
+        .message {
+            display: none;
+            margin-top: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: #ffcc33;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bienvenue Chloé </h1>
+    <p>Choisis un bloc pour lire les messages de Sofiane.</p>
+
+    <!-- Bloc 1 -->
+    <div class="block" onclick="toggle('msg1')">
+        💬 Message 1 : Sorry
+        <div id="msg1" class="message">
+            <p><strong>English :</strong><br>
+            "Sorry for lying to you and for leaving you in 4th grade. Even if it means nothing to you, it means a lot to me because you are the only friend I have. The others are nothing compared to you."</p>
+            <p><strong>Français :</strong><br>
+            « Sorry de t'avoir menti et de t'avoir laissée en 4ème, même si pour toi ce n'est rien, pour moi c'est beaucoup car tu es la seul amie proche que j'ai. :3. »</p>
+        </div>
+    </div>
+
+    <!-- Bloc 2 -->
+    <div class="block" onclick="toggle('msg2')">
+        💬 Message 2 : Changement
+        <div id="msg2" class="message">
+            <p> meme si je me répète,moi,Sofiane veut te dire que j'ai vraiment changé,et que j'ai vraiment arrêté les mensonges et le fait de ne pas assumer. et aussi ce n'est pas de la jalousie mais plutot de l'envi car te voir avec les mecs du volley sa...voila sa me fout la haine et peut etre que je suis jaloux mais que en vrai je l'admets pas  </p>
+        </div>
+    </div>
+
+    <!-- Bloc 3 -->
+    <div class="block" onclick="toggle('msg3')">
+        🍰 Message 3 : Choix gourmand
+        <div id="msg3" class="message">
+            <p>Chloé, veux‑tu un tasty ou un tiramisu car j'ai fait les deux ? </p>
+            <button onclick="choose('Tasty')">Tasty</button>
+            <button onclick="choose('Tiramisu')">Tiramisu</button>
+            <p id="choice"></p>
+        </div>
+    </div>
+
+    <!-- Bloc 4 -->
+    <div class="block" onclick="toggle('msg4')">
+         Message 4 : Merci
+        <div id="msg4" class="message">
+            <p>Merci de m'avoir pardonné. Cela compte beaucoup pour moi.</p>
+            <p>Souhaites‑tu qu'on se voie avant le cinéma, juste pour passer un bon moment tous les deux ?</p>
+            <button onclick="meet('Oui')">Oui</button>
+            <button onclick="meet('Non')">Non</button>
+            <p id="meetChoice"></p>
+        </div>
+    </div>
+
+    <script>
+        function toggle(id) {
+            const elem = document.getElementById(id);
+            elem.style.display = elem.style.display === 'block' ? 'none' : 'block';
+        }
+        function choose(option) {
+            document.getElementById('choice').innerHTML = "Tu as choisi : " + option + " 💛";
+        }
+        function meet(option) {
+            document.getElementById('meetChoice').innerHTML = "Réponse : " + option;
+        }
+    </script>
+</body>
+</html>
